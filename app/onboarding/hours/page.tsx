@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -10,11 +10,10 @@ import { Label } from "@/components/ui/label";
 export default function HoursPage() {
   const [hours, setHours] = useState("Mon-Fri: 9:00 AM - 5:00 PM");
   const router = useRouter();
-  const searchParams = useSearchParams();
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(window.location.search);
     params.set("hours", hours);
     router.push(`/onboarding/employees?${params.toString()}`);
   }

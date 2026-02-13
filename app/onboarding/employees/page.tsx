@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -10,11 +10,10 @@ import { Label } from "@/components/ui/label";
 export default function EmployeesPage() {
   const [employees, setEmployees] = useState("Dr. Smith, Jane (Front Desk), Alex (Hygienist)");
   const router = useRouter();
-  const searchParams = useSearchParams();
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(window.location.search);
     params.set("employees", employees);
     router.push(`/home?${params.toString()}`);
   }
